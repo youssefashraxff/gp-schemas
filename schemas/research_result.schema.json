@@ -212,6 +212,7 @@
         "kind": { "type": "string", "enum": ["direct", "substitute"] },
         "location": { "$ref": "#/$defs/Place" },
         "rating": { "$ref": "#/$defs/SourcedValue" },
+        "price_level": {"$ref": "#/$defs/SourcedValue"},
         "review_count": { "$ref": "#/$defs/SourcedValue" },
         "review_themes": { "type": "array", "items": { "$ref": "#/$defs/Theme" } },
         "popular_times": { "$ref": "#/$defs/SourcedValue" },
