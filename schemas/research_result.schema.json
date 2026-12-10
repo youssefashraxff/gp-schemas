@@ -183,12 +183,87 @@
         "social_themes": { "type": "array", "items": { "$ref": "#/$defs/Theme" } }
       }
     },
+    "AudienceStatement": {
+      "type": "object",
+      "required": ["text", "kind", "based_on", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string" },
+        "kind": { "type": "string", "enum": ["fact", "inference"], "description": "fact = copied from a cited source; inference = the model's reasoning from cited places or facts." },
+        "based_on": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Ids of the places, web facts or housing signal the statement rests on." },
+        "confidence": { "type": "string", "enum": ["low", "medium"] }
+      }
+    },
+    "AudienceGroup": {
+      "type": "object",
+      "required": ["label", "statements"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "statements": { "type": "array", "items": { "$ref": "#/$defs/AudienceStatement" } }
+      }
+    },
+    "Audience": {
+      "type": "object",
+      "required": ["summary", "age_groups", "gender", "household_types", "lifestyle_and_spending", "housing_fit"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string" },
+        "age_groups": { "type": "array", "items": { "$ref": "#/$defs/AudienceGroup" } },
+        "gender": {
+          "type": "object",
+          "required": ["lean", "statements"],
+          "additionalProperties": false,
+          "properties": {
+            "lean": { "type": "string", "enum": ["mixed", "mostly male", "mostly female", "not enough evidence"] },
+            "statements": { "type": "array", "items": { "$ref": "#/$defs/AudienceStatement" } }
+          }
+        },
+        "household_types": { "type": "array", "items": { "$ref": "#/$defs/AudienceGroup" } },
+        "lifestyle_and_spending": { "type": "array", "items": { "$ref": "#/$defs/AudienceGroup" } },
+        "housing_fit": {
+          "type": "object",
+          "required": ["agreement", "statements"],
+          "additionalProperties": false,
+          "properties": {
+            "agreement": { "type": "string", "enum": ["agrees", "partly", "disagrees", "no housing signal"] },
+            "statements": { "type": "array", "items": { "$ref": "#/$defs/AudienceStatement" } }
+          }
+        }
+      }
+    },
+    "IncomeRange": {
+      "type": "object",
+      "required": ["low", "median", "high"],
+      "additionalProperties": false,
+      "properties": {
+        "low": { "type": "number" },
+        "median": { "type": "number" },
+        "high": { "type": "number" }
+      }
+    },
+    "ClassLean": {
+      "type": "object",
+      "required": ["class_id", "category", "confidence", "units_used", "reference_plan_years", "income_needed_monthly_egp", "assumptions"],
+      "additionalProperties": false,
+      "properties": {
+        "class_id": { "type": ["integer", "null"], "minimum": 1, "maximum": 5, "description": "Null when fewer than 3 usable instalment units were found." },
+        "category": { "type": ["string", "null"], "description": "Working name of the category, e.g. upper_middle." },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low", "unknown"] },
+        "units_used": { "type": "integer", "minimum": 0 },
+        "reference_plan_years": { "type": ["number", "null"] },
+        "income_needed_monthly_egp": { "oneOf": [{ "$ref": "#/$defs/IncomeRange" }, { "type": "null" }], "description": "Monthly instalment divided by the 50% housing share, computed in code." },
+        "assumptions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
     "SegmentsOutput": {
       "type": "object",
       "required": ["by_business_type"],
       "additionalProperties": false,
       "properties": {
-        "by_business_type": { "type": "array", "items": { "$ref": "#/$defs/SegmentsForType" } }
+        "by_business_type": { "type": "array", "items": { "$ref": "#/$defs/SegmentsForType" } },
+        "class_lean": { "$ref": "#/$defs/ClassLean" },
+        "audience": { "$ref": "#/$defs/Audience" }
       }
     },
 
