@@ -27,13 +27,17 @@
       "type": "string",
       "enum": ["queued", "running", "waiting_for_expert", "awaiting_approval", "done", "stale", "failed"]
     },
+    "RunEventType": {
+      "type": "string",
+      "enum": ["progress", "question", "answer", "run_done", "run_failed"]
+    },
     "RunEvent": {
       "type": "object",
       "description": "One entry of the run log: an agent started or finished, a question was asked or answered, the run ended. Same shape as the benchmark runner's events.jsonl.",
       "required": ["type", "t"],
       "additionalProperties": false,
       "properties": {
-        "type": { "type": "string", "enum": ["progress", "question", "answer", "run_done", "run_failed"] },
+        "type": { "$ref": "#/$defs/RunEventType" },
         "t": { "type": "string", "format": "date-time", "description": "When it happened." },
         "phase_step_agent": { "type": "string", "description": "progress: the agent, e.g. 'competitors'." },
         "phase_step": { "type": "string", "description": "progress: 'started' or 'done'." },
