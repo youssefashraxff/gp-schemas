@@ -9,7 +9,7 @@
   "properties": {
     "site_analysis": { "$ref": "#/$defs/AgentOutput" },
     "market": { "$ref": "#/$defs/AgentOutput" },
-    "gaps": { "$ref": "#/$defs/AgentOutput" },
+    "gaps": { "$ref": "#/$defs/GapsOutput" },
     "segments": { "$ref": "#/$defs/AgentOutput" },
     "competitors": { "$ref": "#/$defs/AgentOutput" },
     "supervisor_review": { "$ref": "#/$defs/SupervisorReview" },
@@ -23,6 +23,68 @@
       "properties": {
         "summary": { "type": "string", "description": "Short text for the summary card; every claim in it is backed by a fact below." },
         "facts": { "type": "array", "items": { "$ref": "#/$defs/Fact" } }
+      }
+    },
+    "GapsOutput": {
+      "type": "object",
+      "description": "Gap analysis (spec 6.3): the ranked opportunities, best first.",
+      "required": ["summary", "opportunities", "not_suitable", "dropped"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string", "description": "Short text for the summary card." },
+        "opportunities": { "type": "array", "items": { "$ref": "#/$defs/Opportunity" } },
+        "not_suitable": { "type": "array", "description": "Requested business types the evidence speaks against.", "items": { "$ref": "#/$defs/NotSuitable" } },
+        "dropped": { "type": "array", "description": "Opportunities the code checks removed, and why (for the Supervisor).", "items": { "$ref": "#/$defs/DroppedOpportunity" } }
+      }
+    },
+    "Opportunity": {
+      "type": "object",
+      "description": "One business opportunity. One business type can appear as both kinds (e.g. cafes saturated, specialty coffee missing).",
+      "required": ["rank", "business_type", "concept", "situation", "origin", "reason", "demand", "competition", "fit", "total"],
+      "additionalProperties": false,
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1 },
+        "business_type": { "type": "string", "description": "The business type it belongs to, e.g. 'cafes'." },
+        "concept": { "type": "string", "description": "The opportunity itself, e.g. 'specialty coffee with work space'." },
+        "situation": { "type": "string", "enum": ["saturated", "missing"], "description": "saturated: demand is proven, win by being different. missing: the area lacks it." },
+        "origin": { "type": "string", "enum": ["user", "research"], "description": "user: a business type the user asked about. research: found by the agent." },
+        "reason": { "type": "string", "description": "How it wins (saturated) or why the demand is there (missing)." },
+        "demand": { "$ref": "#/$defs/CriterionScore" },
+        "competition": { "$ref": "#/$defs/CriterionScore" },
+        "fit": { "$ref": "#/$defs/CriterionScore" },
+        "total": { "type": "integer", "minimum": 3, "maximum": 15, "description": "demand + competition + fit, added in code (no weights); the rank sorts by it." },
+        "nearest_competitor": { "$ref": "#/$defs/Fact", "description": "The nearest place of the same kind found by Competitors, computed in code." }
+      }
+    },
+    "CriterionScore": {
+      "type": "object",
+      "description": "One criterion, 1 (weak) to 5 (strong). competition: 5 = competitors weak or far.",
+      "required": ["score", "reason", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "score": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "reason": { "type": "string" },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Fact" } }
+      }
+    },
+    "NotSuitable": {
+      "type": "object",
+      "required": ["business_type", "reason", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "business_type": { "type": "string" },
+        "reason": { "type": "string" },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Fact" } }
+      }
+    },
+    "DroppedOpportunity": {
+      "type": "object",
+      "required": ["business_type", "concept", "why"],
+      "additionalProperties": false,
+      "properties": {
+        "business_type": { "type": "string" },
+        "concept": { "type": "string" },
+        "why": { "type": "string" }
       }
     },
     "SupervisorReview": {
