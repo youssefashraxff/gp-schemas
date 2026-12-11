@@ -40,13 +40,13 @@
     "Opportunity": {
       "type": "object",
       "description": "One business opportunity. One business type can appear as both kinds (e.g. cafes saturated, specialty coffee missing).",
-      "required": ["rank", "business_type", "concept", "kind", "origin", "reason", "demand", "competition", "fit", "total"],
+      "required": ["rank", "business_type", "concept", "situation", "origin", "reason", "demand", "competition", "fit", "total"],
       "additionalProperties": false,
       "properties": {
         "rank": { "type": "integer", "minimum": 1 },
         "business_type": { "type": "string", "description": "The business type it belongs to, e.g. 'cafes'." },
         "concept": { "type": "string", "description": "The opportunity itself, e.g. 'specialty coffee with work space'." },
-        "kind": { "type": "string", "enum": ["saturated", "missing"], "description": "saturated: demand is proven, win by being different. missing: the area lacks it." },
+        "situation": { "type": "string", "enum": ["saturated", "missing"], "description": "saturated: demand is proven, win by being different. missing: the area lacks it." },
         "origin": { "type": "string", "enum": ["user", "research"], "description": "user: a business type the user asked about. research: found by the agent." },
         "reason": { "type": "string", "description": "How it wins (saturated) or why the demand is there (missing)." },
         "demand": { "$ref": "#/$defs/CriterionScore" },
