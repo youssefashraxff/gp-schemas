@@ -15,7 +15,8 @@
     "progress_percent": { "type": "number", "minimum": 0, "maximum": 100 },
     "escalation_id": { "type": "string", "description": "Set while progress_status is waiting_for_expert: the open escalation the expert must answer." },
     "message": { "type": "string" },
-    "timestamp": { "type": "string", "format": "date-time" }
+    "timestamp": { "type": "string", "format": "date-time" },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/RunEvent" }, "description": "The run's log entries that are new since the previous message, oldest first. The first message after (re)connecting carries the whole log so far." }
   },
   "$defs": {
     "PhaseName": {
@@ -25,6 +26,30 @@
     "PhaseStatus": {
       "type": "string",
       "enum": ["queued", "running", "waiting_for_expert", "awaiting_approval", "done", "stale", "failed"]
+    },
+    "RunEventType": {
+      "type": "string",
+      "enum": ["progress", "question", "answer", "run_done", "run_failed"]
+    },
+    "RunEvent": {
+      "type": "object",
+      "description": "One entry of the run log: an agent started or finished, a question was asked or answered, the run ended. Same shape as the benchmark runner's events.jsonl.",
+      "required": ["type", "t"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "$ref": "#/$defs/RunEventType" },
+        "t": { "type": "string", "format": "date-time", "description": "When it happened." },
+        "phase_step_agent": { "type": "string", "description": "progress: the agent, e.g. 'competitors'." },
+        "phase_step": { "type": "string", "description": "progress: 'started' or 'done'." },
+        "phase_percent": { "type": "number", "minimum": 0, "maximum": 100, "description": "progress: the phase percent after this step." },
+        "escalation_id": { "type": "string", "description": "question, answer: which escalation." },
+        "agent": { "type": "string", "description": "question: the agent that asks." },
+        "question": { "type": "string" },
+        "why": { "type": "string", "description": "question: why the agent asks (the escalation's reason)." },
+        "choices": { "type": "array", "items": { "type": "string" } },
+        "answer": { "type": "string", "description": "answer: the expert's answer." },
+        "message": { "type": "string", "description": "run_failed: what went wrong." }
+      }
     }
   }
 }
