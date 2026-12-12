@@ -16,7 +16,8 @@
     "escalation_id": { "type": "string", "description": "Set while progress_status is waiting_for_expert: the open escalation the expert must answer." },
     "message": { "type": "string" },
     "timestamp": { "type": "string", "format": "date-time" },
-    "events": { "type": "array", "items": { "$ref": "#/$defs/RunEvent" }, "description": "The run's log entries that are new since the previous message, oldest first. The first message after (re)connecting carries the whole log so far." }
+    "events": { "type": "array", "items": { "$ref": "#/$defs/RunEvent" }, "description": "The run's log entries that are new since the previous message, oldest first. The first message after (re)connecting carries the whole log so far." },
+    "outputs": { "type": "object", "additionalProperties": { "type": "object" }, "description": "Results of agents that finished since the previous message, by research output field (e.g. 'site_analysis', 'market'), each in its research_output shape. Lets the chat show an agent's result before the whole phase is done. The first message after (re)connecting carries every finished agent's result." }
   },
   "$defs": {
     "PhaseName": {
