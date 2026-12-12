@@ -16,8 +16,6 @@
     "chosen_business_type": { "type": "string", "description": "The business type the expert chose." }
   },
   "$defs": {
-    "Evidence": {"type": "object", "description": "Where one fact came from. A fact is never estimated by an LLM.", "required": ["fact_type", "source", "retrieved_at"], "additionalProperties": false, "properties": {"fact_type": {"type": "string", "enum": ["computable", "retrieved", "expert"]}, "source": {"type": "object", "required": ["kind", "ref"], "additionalProperties": false, "properties": {"kind": {"type": "string", "enum": ["url", "api", "function", "escalation"]}, "ref": {"type": "string", "description": "The URL, the API + query, the function name, or the escalation_id."}, "title": {"type": "string", "description": "Human-readable source name for the Sources tab."}}}, "retrieved_at": {"type": "string", "format": "date-time"}}},
-    "Fact": {"type": "object", "description": "One fact and its evidence.", "required": ["label", "value", "evidence"], "additionalProperties": false, "properties": {"label": {"type": "string", "description": "What the fact is, e.g. 'nearest main road'."}, "value": true, "unit": {"type": "string"}, "evidence": {"$ref": "#/$defs/Evidence"}}},
     "SourcedValue": {
       "type": "object",
       "required": ["value", "source", "retrieved_at", "method", "confidence", "kind"],
@@ -359,6 +357,8 @@
         "missing_sources": { "type": "array", "items": { "$ref": "#/$defs/MissingSource" } },
         "gap_recheck": { "type": "array", "items": { "$ref": "#/$defs/GapRecheck" } }
       }
-    }
+    },
+    "Evidence": {"type": "object", "description": "Where one fact came from. A fact is never estimated by an LLM.", "required": ["fact_type", "source", "retrieved_at"], "additionalProperties": false, "properties": {"fact_type": {"type": "string", "enum": ["computable", "retrieved", "expert"]}, "source": {"type": "object", "required": ["kind", "ref"], "additionalProperties": false, "properties": {"kind": {"type": "string", "enum": ["url", "api", "function", "escalation"]}, "ref": {"type": "string", "description": "The URL, the API + query, the function name, or the escalation_id."}, "title": {"type": "string", "description": "Human-readable source name for the Sources tab."}}}, "retrieved_at": {"type": "string", "format": "date-time"}}},
+    "Fact": {"type": "object", "description": "One fact and its evidence.", "required": ["label", "value", "evidence"], "additionalProperties": false, "properties": {"label": {"type": "string", "description": "What the fact is, e.g. 'nearest main road'."}, "value": true, "unit": {"type": "string"}, "evidence": {"$ref": "#/$defs/Evidence"}}}
   }
 }
