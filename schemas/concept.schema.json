@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "concept.schema.json",
   "title": "Concept",
-  "description": "A stored concept, as returned by POST /concepts.",
+  "description": "A stored concept, as returned by POST /concept and GET /concepts. title: a short name for the chat list (area + what was asked, e.g. 'New Cairo: best business for the plot'), worked out by the API, never typed in.",
   "type": "object",
   "required": ["concept_id", "input", "status", "current_phase", "created_at"],
   "additionalProperties": false,
@@ -11,7 +11,8 @@
     "input": { "$ref": "#/$defs/ConceptInput" },
     "status": { "$ref": "#/$defs/ConceptStatus" },
     "current_phase": { "$ref": "#/$defs/PhaseName", "default": "research" },
-    "created_at": { "type": "string", "format": "date-time" }
+    "created_at": { "type": "string", "format": "date-time" },
+    "title": { "type": "string" }
   },
   "$defs": {
     "PhaseName": {
