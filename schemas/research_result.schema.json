@@ -308,12 +308,13 @@
     },
     "CompetitorsOutput": {
       "type": "object",
+      "description": "summary and facts: what the search found around the site whatever business types were asked (the radius, places per category, the expert's answers). No field descriptions on them, so the generated fields default to None.",
       "required": ["by_business_type"],
       "additionalProperties": false,
       "properties": {
         "by_business_type": { "type": "array", "items": { "$ref": "#/$defs/CompetitorsForType" } },
-        "summary": { "type": "string", "description": "What the search found around the site, whatever business types were asked: how many places per category within the radius." },
-        "facts": { "type": "array", "items": { "$ref": "#/$defs/Fact" }, "description": "The search radius, the places found per category and the expert's answers: the facts behind 'summary'. Also filled when no business type was asked." }
+        "summary": { "type": "string" },
+        "facts": { "type": "array", "items": { "$ref": "#/$defs/Fact" } }
       }
     },
 
